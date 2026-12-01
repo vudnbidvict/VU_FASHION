@@ -1,0 +1,98 @@
+.page {
+  display: grid;
+  gap: 32px;
+  padding-block: 24px clamp(64px, 9vw, 128px);
+}
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(32px, 5vw, 96px);
+    padding-top: 40px;
+  }
+}
+
+.gallery {
+  display: grid;
+  gap: 12px;
+}
+.shot {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--celadon);
+  overflow: hidden;
+}
+
+.info {
+  min-width: 0;
+}
+.sticky {
+  display: grid;
+  gap: 18px;
+}
+@media (min-width: 900px) {
+  .sticky {
+    position: sticky;
+    top: 104px;
+  }
+}
+
+.back {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+}
+.back:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.from {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.name {
+  font-size: var(--step-5);
+  font-stretch: 62.5%;
+  font-weight: 300;
+  line-height: 0.95;
+}
+
+.price {
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.desc {
+  max-width: 48ch;
+  color: var(--ink-soft);
+}
+
+.note {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.details {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+.details div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.details dt {
+  font-weight: 500;
+}
+.details dd {
+  margin: 0;
+  color: var(--ink-soft);
+}

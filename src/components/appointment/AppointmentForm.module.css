@@ -1,0 +1,83 @@
+.form {
+  display: grid;
+  gap: 28px;
+  margin-top: 16px;
+}
+
+.choices {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.choices legend {
+  font-size: var(--step--1);
+  font-weight: 500;
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+.cards {
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.cards:focus {
+  outline: none;
+}
+.card {
+  position: relative;
+  cursor: pointer;
+}
+.card input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.card span {
+  display: block;
+  height: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--line-strong);
+  background: var(--pearl);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  transition:
+    background-color var(--t-fast),
+    color var(--t-fast);
+}
+.card input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--pearl);
+}
+.card input:focus-visible + span {
+  outline: 2px solid var(--lacquer);
+  outline-offset: 2px;
+}
+
+.alert {
+  border-left: 3px solid var(--lacquer);
+  background: var(--pearl);
+  color: var(--lacquer);
+  padding: 14px 18px;
+}
+
+.success {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 32px;
+  background: var(--celadon);
+  margin-top: 16px;
+}
+.success:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

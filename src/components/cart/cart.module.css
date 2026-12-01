@@ -1,0 +1,149 @@
+.placeholder {
+  min-height: 40vh;
+}
+
+.empty {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  padding-block: 24px 64px;
+  color: var(--ink-soft);
+}
+
+.layout {
+  display: grid;
+  gap: 40px;
+}
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr 380px;
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.item {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 16px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .item {
+    grid-template-columns: 120px 1fr auto;
+    gap: 24px;
+  }
+}
+.thumb {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--celadon);
+  overflow: hidden;
+}
+.itemBody {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.itemName {
+  font-weight: 400;
+  text-decoration: none;
+}
+.itemName:hover {
+  text-decoration: underline;
+}
+.muted {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  justify-self: start;
+  margin-top: 8px;
+}
+.qty button {
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.qty button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.qty output {
+  min-width: 28px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.itemEnd {
+  display: grid;
+  justify-items: end;
+  align-content: space-between;
+  gap: 12px;
+}
+.price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.remove {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.remove:hover {
+  color: var(--lacquer);
+}
+
+.summary {
+  background: var(--pearl);
+  border: 1px solid var(--line);
+  padding: 28px;
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 900px) {
+  .summary {
+    position: sticky;
+    top: 96px;
+  }
+}
+.summary dl {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.summary dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.summary dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.total {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+  font-size: var(--step-1);
+}

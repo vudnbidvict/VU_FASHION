@@ -1,0 +1,333 @@
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "media"
+    "mark"
+    "text";
+}
+
+.heroMedia {
+  grid-area: media;
+  position: relative;
+  height: 72svh;
+  min-height: 440px;
+  background: var(--celadon);
+  animation: curtain 1.6s var(--ease-silk) both;
+}
+.heroImg {
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.wordmark {
+  grid-area: mark;
+  position: relative;
+  z-index: 2;
+  margin: -0.44em 0 0 calc(var(--gutter) - 0.04em);
+  font-family: var(--font-display);
+  font-stretch: 62.5%;
+  font-weight: 300;
+  font-size: 58vw;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  pointer-events: none;
+  user-select: none;
+  animation: rise 1.2s 0.35s var(--ease-silk) both;
+}
+
+.heroText {
+  grid-area: text;
+  padding: 28px var(--gutter) 56px;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  animation: fade 0.9s 0.9s var(--ease-silk) both;
+}
+
+.kicker {
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.heroTitle {
+  font-size: var(--step-4);
+}
+
+.heroLead {
+  max-width: 40ch;
+  color: var(--ink-soft);
+}
+
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "text media"
+      "mark media";
+    height: calc(100svh - 64px);
+    min-height: 640px;
+    max-height: 1000px;
+  }
+  .heroMedia {
+    height: auto;
+    min-height: 0;
+  }
+  .heroText {
+    align-self: start;
+    padding: clamp(40px, 7vh, 88px) var(--gutter) 0;
+    max-width: 640px;
+  }
+  .wordmark {
+    align-self: end;
+    /* Overhang into the photograph: the letters cross the image edge. */
+    width: max-content;
+    margin: 0 0 -0.17em calc(var(--gutter) - 0.04em);
+    font-size: min(60vw, 88svh);
+  }
+}
+
+@keyframes curtain {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Shared ---------- */
+.rowHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.cover {
+  object-fit: cover;
+}
+
+/* ---------- Featured: asymmetric editorial grid ---------- */
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 16px;
+}
+.f0 {
+  grid-column: span 2;
+}
+@media (min-width: 900px) {
+  .featuredGrid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .f0 {
+    grid-column: 1 / span 5;
+    grid-row: span 2;
+  }
+  .f1 {
+    grid-column: 7 / span 3;
+  }
+  .f2 {
+    grid-column: 10 / span 3;
+    margin-top: 120px;
+  }
+  .f3 {
+    grid-column: 7 / span 3;
+    margin-top: -40px;
+  }
+  .f4 {
+    grid-column: 10 / span 3;
+    margin-top: 80px;
+  }
+}
+
+/* ---------- Collections ---------- */
+.collections {
+  padding-block: clamp(64px, 10vw, 144px);
+  border-top: 1px solid var(--line);
+}
+.collectionsTitle {
+  max-width: 14ch;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.collectionList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 56px;
+}
+@media (min-width: 900px) {
+  .collectionList {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .collectionItem:nth-child(2) {
+    margin-top: 96px;
+  }
+  .collectionItem:nth-child(3) {
+    margin-top: 192px;
+  }
+}
+.collectionLink {
+  display: grid;
+  gap: 10px;
+  text-decoration: none;
+}
+.collectionMedia {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--celadon);
+  margin-bottom: 10px;
+}
+.collectionMedia .cover {
+  transition: transform 1.2s var(--ease-silk);
+}
+@media (hover: hover) {
+  .collectionLink:hover .cover {
+    transform: scale(1.03);
+  }
+}
+.season {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+.collectionName {
+  font-size: var(--step-3);
+  font-stretch: 62.5%;
+  font-weight: 300;
+}
+.collectionDesc {
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+/* ---------- Atelier ---------- */
+.atelier {
+  background: var(--celadon);
+  padding-block: clamp(64px, 10vw, 144px);
+}
+.atelierGrid {
+  display: grid;
+  gap: 40px;
+}
+@media (min-width: 900px) {
+  .atelierGrid {
+    grid-template-columns: 5fr 1fr 6fr;
+    align-items: center;
+  }
+  .atelierText {
+    grid-column: 3;
+  }
+}
+.atelierMedia {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.atelierText {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.atelierText :global(.prose) {
+  color: var(--ink);
+}
+.facts {
+  margin: 8px 0;
+  display: grid;
+  gap: 0;
+  width: 100%;
+  max-width: 520px;
+  border-top: 1px solid var(--line-strong);
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line-strong);
+  align-items: baseline;
+}
+.facts dt {
+  font-family: var(--font-display);
+  font-stretch: 62.5%;
+  font-size: var(--step-2);
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+.facts dd {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Appointment ---------- */
+.appointment {
+  background: var(--ink);
+  color: var(--pearl);
+  padding-block: clamp(64px, 10vw, 144px);
+  overflow: hidden;
+}
+.appointmentGrid {
+  display: grid;
+  gap: 32px;
+}
+.appointmentText {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  max-width: 40ch;
+  color: rgb(248 248 244 / 0.8);
+}
+.appointmentMedia {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: min(60%, 320px);
+}
+@media (min-width: 900px) {
+  .appointmentGrid {
+    grid-template-columns: 7fr 4fr 3fr;
+    align-items: end;
+  }
+  .appointmentMedia {
+    width: 100%;
+  }
+}

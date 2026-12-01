@@ -1,0 +1,123 @@
+// Production schema (Hostinger MySQL).
+// For local development, scripts/db.mjs derives a SQLite copy of this file
+// (provider swapped, @db.* annotations removed). Keep the models portable:
+// no enums, no native list types.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Collection {
+  id         Int       @id @default(autoincrement())
+  slug       String    @unique
+  nameVi     String
+  nameEn     String
+  seasonVi   String
+  seasonEn   String
+  descVi     String    @db.Text
+  descEn     String    @db.Text
+  coverImage String    @db.VarChar(1000)
+  sortOrder  Int       @default(0)
+  published  Boolean   @default(true)
+  products   Product[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Product {
+  id           Int         @id @default(autoincrement())
+  slug         String      @unique
+  nameVi       String
+  nameEn       String
+  descVi       String      @db.Text
+  descEn       String      @db.Text
+  materialVi   String      @default("")
+  materialEn   String      @default("")
+  /// Price in VND (integer, no decimals)
+  price        Int
+  /// One of: dress, outerwear, top, trousers, accessory
+  category     String
+  /// JSON array of image URLs
+  images       String      @db.Text
+  /// Comma-separated sizes, e.g. "XS,S,M,L"
+  sizes        String      @default("S,M,L")
+  stock        Int         @default(0)
+  featured     Boolean     @default(false)
+  published    Boolean     @default(true)
+  lookNumber   Int?
+  collection   Collection? @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+  collectionId Int?
+  orderItems   OrderItem[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([collectionId])
+}
+
+model Order {
+  id               Int         @id @default(autoincrement())
+  code             String      @unique
+  /// PENDING | PAID | FAILED | CANCELLED | SHIPPED | COMPLETED
+  status           String      @default("PENDING")
+  customerName     String
+  email            String
+  phone            String
+  address          String      @db.VarChar(500)
+  city             String
+  note             String      @default("") @db.Text
+  locale           String      @default("vi")
+  subtotal         Int
+  shippingFee      Int
+  total            Int
+  paymentMethod    String      @default("VNPAY")
+  vnpTransactionNo String?
+  vnpResponseCode  String?
+  vnpBankCode      String?
+  paidAt           DateTime?
+  items            OrderItem[]
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  @@index([status])
+}
+
+model OrderItem {
+  id        Int      @id @default(autoincrement())
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   Int
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productId Int?
+  name      String
+  size      String
+  price     Int
+  quantity  Int
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model Appointment {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String
+  /// hanoi | saigon
+  boutique  String
+  date      DateTime
+  timeSlot  String
+  /// fitting | bridal | bespoke | styling
+  purpose   String
+  note      String   @default("") @db.Text
+  locale    String   @default("vi")
+  /// NEW | CONFIRMED | DONE | CANCELLED
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+}
