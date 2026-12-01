@@ -26,12 +26,12 @@ npm run dev                 # http://localhost:3000
 ```
 prisma/schema.prisma      Mô hình dữ liệu (MySQL). scripts/db.mjs tự tạo bản SQLite cho máy cá nhân
 prisma/seed.mjs           Dữ liệu mẫu: 3 bộ sưu tập, 13 sản phẩm (ảnh tạm trong public/images)
-src/app/[lang]/           Website khách (vi / en)
-src/app/admin/            Trang quản trị (đăng nhập bằng ADMIN_EMAIL + mật khẩu)
-src/app/api/vnpay/        return (khách quay lại) và ipn (VNPay báo kết quả)
-src/app/actions/          Server actions: thanh toán, đặt lịch, quản trị
-src/lib/                  vnpay.ts, mail.ts, orders.ts, auth.ts, data.ts (truy vấn có cache)
-src/dictionaries/         Nội dung chữ tiếng Việt và tiếng Anh
+app/[lang]/               Website khách (vi / en)
+app/admin/                Trang quản trị (đăng nhập bằng ADMIN_EMAIL + mật khẩu)
+app/api/vnpay/            return (khách quay lại) và ipn (VNPay báo kết quả)
+app/actions/              Server actions: thanh toán, đặt lịch, quản trị
+lib/                      vnpay.ts, mail.ts, orders.ts, auth.ts, data.ts (truy vấn có cache)
+dictionaries/             Nội dung chữ tiếng Việt và tiếng Anh
 public/fonts/             Font tự host (Noto Serif Display, Be Vietnam Pro — giấy phép OFL)
 ```
 
@@ -83,7 +83,7 @@ Mỗi lần push lên `main`, vào hPanel → Node.js app → **Redeploy** (ho�
 ## 6. Kiểm tra trước khi mở bán
 
 - [ ] Thay ảnh mẫu (public/images, nguồn Unsplash) bằng ảnh chiến dịch thật (admin → Sản phẩm / Bộ sưu tập)
-- [ ] Sửa địa chỉ nhà mốt, số điện thoại 1900 0000 trong `src/dictionaries/vi.ts` và `en.ts`
+- [ ] Sửa địa chỉ nhà mốt, số điện thoại 1900 0000 trong `dictionaries/vi.ts` và `en.ts`
 - [ ] Thanh toán thử bằng thẻ test VNPay sandbox, kiểm tra email xác nhận
 - [ ] Chuyển `VNPAY_*` sang thông tin chính thức sau khi ký hợp đồng với VNPay
 - [ ] Đặt mật khẩu admin mạnh, `AUTH_SECRET` riêng cho môi trường thật
