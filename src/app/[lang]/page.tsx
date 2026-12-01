@@ -8,11 +8,11 @@ import { isLocale, pick } from "@/lib/i18n";
 import styles from "./home.module.css";
 
 const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1772443325326-37a7286c807c?auto=format&fit=crop&w=1800&q=80";
+  "/images/1772443325326-37a7286c807c.jpg";
 const SILK_IMAGE =
-  "https://images.unsplash.com/photo-1619043518800-7f14be467dca?auto=format&fit=crop&w=1400&q=80";
+  "/images/1619043518800-7f14be467dca.jpg";
 const PEARL_IMAGE =
-  "https://images.unsplash.com/photo-1772443325918-40e31193ef8f?auto=format&fit=crop&w=1400&q=80";
+  "/images/1772443325918-40e31193ef8f.jpg";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;

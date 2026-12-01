@@ -6,7 +6,8 @@ import { getDictionary } from "@/dictionaries";
 import { isLocale } from "@/lib/i18n";
 import styles from "./atelier.module.css";
 
-const u = (id: string, w = 1400) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+// Placeholder photos (Unsplash licence), self-hosted in public/images.
+const u = (id: string) => `/images/${id}.jpg`;
 const IMAGES = [
   u("1619043518800-7f14be467dca"), // silk folds
   u("1772443324964-074a1bc4db99"), // celadon silk, close

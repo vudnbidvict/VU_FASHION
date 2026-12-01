@@ -3,8 +3,9 @@
 import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
-const img = (id, w = 1600) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+// Placeholder photos (Unsplash licence), self-hosted in public/images so the
+// site does not depend on a third-party image host.
+const img = (id) => `/images/${id}.jpg`;
 
 const collections = [
   {
@@ -17,7 +18,7 @@ const collections = [
       "Màu men ngọc của gốm cổ, lụa tơ tằm dệt tay và những chuỗi ngọc trai dài. Lụa Ngọc kể lại chiếc áo dài như một vật gia truyền: cổ cao, tay xếp ly, đường may giấu kín.",
     descEn:
       "The celadon glaze of old ceramics, hand-loomed mulberry silk and long ropes of pearls. Pearl Silk retells the áo dài as an heirloom: high collars, pleated sleeves, hidden seams.",
-    coverImage: img("1772443325326-37a7286c807c", 2000),
+    coverImage: img("1772443325326-37a7286c807c"),
     sortOrder: 1,
   },
   {
@@ -30,7 +31,7 @@ const collections = [
       "Nhung đỏ rượu, crêpe đen và lụa trắng điêu khắc. Những thiết kế dạ hội được dựng trên người mẫu thật, mỗi chiếc cần từ 120 đến 300 giờ làm tay.",
     descEn:
       "Wine velvet, black crêpe and sculpted white silk. Evening pieces draped on a live model, each taking 120 to 300 hours of handwork.",
-    coverImage: img("1773574488220-569921a63d39", 2000),
+    coverImage: img("1773574488220-569921a63d39"),
     sortOrder: 2,
   },
   {
@@ -43,7 +44,7 @@ const collections = [
       "Len Ý, lụa lạc đà và satin cà phê. Bộ sưu tập may đo thường trực, có thể đặt riêng theo số đo tại atelier Hà Nội.",
     descEn:
       "Italian wool, camel silk and coffee satin. Our permanent tailoring line, available made-to-measure at the Hanoi atelier.",
-    coverImage: img("1788999423198-d53358fa9ae0", 2000),
+    coverImage: img("1788999423198-d53358fa9ae0"),
     sortOrder: 3,
   },
 ];

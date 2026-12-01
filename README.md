@@ -19,13 +19,13 @@ npm run dev                 # http://localhost:3000
 
 - Mật khẩu admin: `npm run admin:hash -- "mat-khau-cua-ban"` rồi dán dòng kết quả vào `.env`.
 - Trang quản trị: http://localhost:3000/admin
-- Nếu mạng công ty chặn máy chủ Next.js tải ảnh Unsplash, đặt `NEXT_IMAGE_UNOPTIMIZED="1"` trong `.env` (chỉ trên máy cá nhân).
+- Ảnh mẫu nằm sẵn trong `public/images/` (không cần Internet để hiển thị). Nếu bạn dùng ảnh từ trang ngoài và mạng chặn, đặt `NEXT_IMAGE_UNOPTIMIZED="1"` trong `.env` (chỉ trên máy cá nhân).
 
 ## 2. Cấu trúc
 
 ```
 prisma/schema.prisma      Mô hình dữ liệu (MySQL). scripts/db.mjs tự tạo bản SQLite cho máy cá nhân
-prisma/seed.mjs           Dữ liệu mẫu: 3 bộ sưu tập, 13 sản phẩm (ảnh tạm từ Unsplash)
+prisma/seed.mjs           Dữ liệu mẫu: 3 bộ sưu tập, 13 sản phẩm (ảnh tạm trong public/images)
 src/app/[lang]/           Website khách (vi / en)
 src/app/admin/            Trang quản trị (đăng nhập bằng ADMIN_EMAIL + mật khẩu)
 src/app/api/vnpay/        return (khách quay lại) và ipn (VNPay báo kết quả)
@@ -82,7 +82,7 @@ Mỗi lần push lên `main`, vào hPanel → Node.js app → **Redeploy** (ho�
 
 ## 6. Kiểm tra trước khi mở bán
 
-- [ ] Thay ảnh Unsplash bằng ảnh chiến dịch thật (admin → Sản phẩm / Bộ sưu tập)
+- [ ] Thay ảnh mẫu (public/images, nguồn Unsplash) bằng ảnh chiến dịch thật (admin → Sản phẩm / Bộ sưu tập)
 - [ ] Sửa địa chỉ nhà mốt, số điện thoại 1900 0000 trong `src/dictionaries/vi.ts` và `en.ts`
 - [ ] Thanh toán thử bằng thẻ test VNPay sandbox, kiểm tra email xác nhận
 - [ ] Chuyển `VNPAY_*` sang thông tin chính thức sau khi ký hợp đồng với VNPay

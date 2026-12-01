@@ -7,7 +7,7 @@ import { isLocale } from "@/lib/i18n";
 import styles from "./appointment.module.css";
 
 const IMAGE =
-  "https://images.unsplash.com/photo-1772443324573-d3484e88666a?auto=format&fit=crop&w=1400&q=80";
+  "/images/1772443324573-d3484e88666a.jpg";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/appointment">): Promise<Metadata> {
   const { lang } = await params;
