@@ -14,6 +14,8 @@ const vi = {
     close: "Đóng menu",
     switchTo: "English",
     switchLabel: "Xem trang bằng tiếng Anh",
+    themeDark: "Chuyển sang giao diện tối",
+    themeLight: "Chuyển sang giao diện sáng",
     skip: "Bỏ qua, đến nội dung chính",
   },
   home: {

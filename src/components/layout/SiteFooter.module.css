@@ -1,6 +1,6 @@
 .footer {
-  background: var(--ink);
-  color: var(--pearl);
+  background: var(--band);
+  color: var(--on-band);
   padding-top: clamp(56px, 8vw, 112px);
 }
 
@@ -29,14 +29,14 @@
 }
 .small {
   max-width: 34ch;
-  color: rgb(248 248 244 / 0.72);
+  color: rgb(var(--on-band-rgb) / 0.72);
 }
 
 .heading {
   font-family: var(--font-body);
   font-size: var(--step--1);
   font-weight: 500;
-  color: var(--celadon);
+  color: var(--band-accent);
   margin-bottom: 14px;
 }
 
@@ -55,17 +55,17 @@
   text-decoration: underline;
 }
 .muted {
-  color: rgb(248 248 244 / 0.6);
+  color: rgb(var(--on-band-rgb) / 0.6);
 }
 
 .base {
   margin-top: clamp(48px, 6vw, 88px);
   padding-block: 20px;
-  border-top: 1px solid rgb(248 248 244 / 0.14);
+  border-top: 1px solid rgb(var(--on-band-rgb) / 0.14);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
   font-size: var(--step--1);
-  color: rgb(248 248 244 / 0.6);
+  color: rgb(var(--on-band-rgb) / 0.6);
 }

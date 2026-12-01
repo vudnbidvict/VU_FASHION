@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgb(238 238 232 / 0.92);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
   backdrop-filter: saturate(1.2) blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -69,6 +69,24 @@
 .lang {
   color: var(--ink-soft);
   font-weight: 500;
+}
+.theme {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: -10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.theme[data-ready="false"] svg {
+  visibility: hidden;
+}
+.theme:hover {
+  color: var(--ink);
 }
 .lang:hover {
   color: var(--ink);

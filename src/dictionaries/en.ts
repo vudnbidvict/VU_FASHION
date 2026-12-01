@@ -16,6 +16,8 @@ const en: Dictionary = {
     close: "Close menu",
     switchTo: "Tiếng Việt",
     switchLabel: "View this page in Vietnamese",
+    themeDark: "Switch to dark mode",
+    themeLight: "Switch to light mode",
     skip: "Skip to main content",
   },
   home: {

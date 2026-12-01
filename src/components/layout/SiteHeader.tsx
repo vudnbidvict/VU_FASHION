@@ -7,6 +7,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import type { Dictionary } from "@/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import styles from "./SiteHeader.module.css";
+import { ThemeToggle } from "./ThemeToggle";
 
 type Props = { lang: Locale; nav: Dictionary["nav"] };
 type NavLink = { href: string; label: string };
@@ -63,6 +64,7 @@ export function SiteHeader({ lang, nav }: Props) {
         </Link>
 
         <div className={styles.actions}>
+          <ThemeToggle className={styles.theme} labels={{ toDark: nav.themeDark, toLight: nav.themeLight }} />
           <Suspense fallback={<Link href={`/${otherLang}`} {...langLinkProps} />}>
             <LangSwitch lang={lang} otherLang={otherLang} linkProps={langLinkProps} />
           </Suspense>

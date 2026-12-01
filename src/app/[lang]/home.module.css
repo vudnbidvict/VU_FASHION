@@ -301,8 +301,8 @@
 
 /* ---------- Appointment ---------- */
 .appointment {
-  background: var(--ink);
-  color: var(--pearl);
+  background: var(--band);
+  color: var(--on-band);
   padding-block: clamp(64px, 10vw, 144px);
   overflow: hidden;
 }
@@ -315,7 +315,7 @@
   gap: 24px;
   justify-items: start;
   max-width: 40ch;
-  color: rgb(248 248 244 / 0.8);
+  color: rgb(var(--on-band-rgb) / 0.8);
 }
 .appointmentMedia {
   position: relative;

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { logout } from "@/app/actions/admin-auth";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { requireAdmin } from "@/lib/auth";
 import { AdminNav } from "./AdminNav";
 
@@ -18,6 +19,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
         <AdminNav />
         <div className="admin-side-foot">
           <span>{email}</span>
+          <ThemeToggle className="admin-theme" labels={{ toDark: "Giao diện tối", toLight: "Giao diện sáng" }} />
           <Link href="/vi" target="_blank">
             Xem website
           </Link>

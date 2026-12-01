@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { getDictionary } from "@/dictionaries";
 import { isLocale, locales } from "@/lib/i18n";
+import { themeInitScript } from "@/lib/theme";
 import "../fonts.css";
 import "../globals.css";
 
@@ -28,7 +29,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: "#eeeee8",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eeeee8" },
+    { media: "(prefers-color-scheme: dark)", color: "#121915" },
+  ],
 };
 
 export default async function LangLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -37,7 +41,10 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const dict = getDictionary(lang);
 
   return (
-    <html lang={lang}>
+    <html suppressHydrationWarning lang={lang}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           {dict.nav.skip}

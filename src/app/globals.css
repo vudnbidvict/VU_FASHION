@@ -11,8 +11,16 @@
   --ink: #1d2a23;          /* pine-ink: text and dark sections */
   --ink-soft: #4d5a52;     /* secondary text (7.0:1 on paper) */
   --lacquer: #8a2f1f;      /* sơn mài: prices on sale, errors, focus */
-  --line: rgb(29 42 35 / 0.16);
-  --line-strong: rgb(29 42 35 / 0.4);
+  --ink-rgb: 29 42 35;
+  --line: rgb(var(--ink-rgb) / 0.16);
+  --line-strong: rgb(var(--ink-rgb) / 0.4);
+  --surface: #ffffff;      /* cards, tables (admin) */
+
+  /* Dark bands (footer, appointment band, admin sidebar): dark in both themes */
+  --band: #1d2a23;
+  --on-band: #f8f8f4;
+  --on-band-rgb: 248 248 244;
+  --band-accent: #b6c3ad;
 
   --font-display: "Noto Serif Display", "Times New Roman", serif;
   --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
@@ -35,6 +43,38 @@
   --t-slow: 520ms;
 
   color-scheme: light;
+}
+
+/* ---------- Dark theme ----------
+   Follows the OS unless the visitor picks a theme (data-theme on <html>,
+   set before first paint by the inline script in the root layouts). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121915;
+    --pearl: #1a231e;
+    --celadon: #33433a;
+    --celadon-deep: #93a68d;
+    --ink: #e9ebe3;
+    --ink-soft: #a9b4ac;
+    --lacquer: #e48c78;
+    --ink-rgb: 233 235 227;
+    --surface: #1d2721;
+    --band: #0b100d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121915;
+  --pearl: #1a231e;
+  --celadon: #33433a;
+  --celadon-deep: #93a68d;
+  --ink: #e9ebe3;
+  --ink-soft: #a9b4ac;
+  --lacquer: #e48c78;
+  --ink-rgb: 233 235 227;
+  --surface: #1d2721;
+  --band: #0b100d;
+  color-scheme: dark;
 }
 
 *,
@@ -204,13 +244,13 @@ textarea {
   color: var(--pearl);
 }
 .btn--light {
-  border-color: var(--pearl);
-  background: var(--pearl);
-  color: var(--ink);
+  border-color: var(--on-band);
+  background: var(--on-band);
+  color: var(--band);
 }
 .btn--light:hover {
   background: transparent;
-  color: var(--pearl);
+  color: var(--on-band);
 }
 .btn--block {
   width: 100%;
