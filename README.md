@@ -49,7 +49,7 @@ public/fonts/             Font tự host (Noto Serif Display, Be Vietnam Pro —
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Hostinger: `smtp.hostinger.com`, `465`, email tên miền và mật khẩu |
 | `MAIL_FROM` | Ví dụ `VU FASHION <hello@vufashion.vn>` |
 | `STORE_NOTIFY_EMAIL` | Email nhận thông báo đơn hàng / lịch hẹn mới |
-| `UPLOAD_DIR` | Thư mục lưu ảnh tải lên từ admin. Trên Hostinger dùng **đường dẫn tuyệt đối ngoài thư mục app** |
+| `UPLOAD_DIR` | Thư mục lưu ảnh tải lên từ admin. Trên Hostinger: để trống (tự dùng `~/vu-fashion-uploads`) hoặc đặt **đường dẫn tuyệt đối ngoài thư mục app**. Đừng dùng `./uploads`: mỗi lần deploy thư mục app bị thay mới và ảnh sẽ mất |
 
 Không có SMTP: email chỉ được ghi log, website vẫn chạy. Không có VNPay: trang thanh toán báo lỗi rõ ràng.
 

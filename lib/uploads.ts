@@ -1,6 +1,7 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 
 export const ALLOWED_TYPES: Record<string, string> = {
@@ -11,8 +12,17 @@ export const ALLOWED_TYPES: Record<string, string> = {
 };
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 
+/**
+ * Where admin uploads live. Must be OUTSIDE the app folder in production:
+ * every Hostinger redeploy rebuilds and replaces the app folder, which would
+ * delete the images. So in production a missing or relative UPLOAD_DIR falls
+ * back to ~/vu-fashion-uploads (the hosting account's home directory).
+ */
 export function uploadDir(): string {
-  return path.resolve(process.env.UPLOAD_DIR || "./uploads");
+  const configured = process.env.UPLOAD_DIR?.trim();
+  if (configured && path.isAbsolute(configured)) return configured;
+  if (process.env.NODE_ENV === "production") return path.join(os.homedir(), "vu-fashion-uploads");
+  return path.resolve(configured || "./uploads");
 }
 
 /** Saves an uploaded image and returns its public URL (/api/media/<file>). */
